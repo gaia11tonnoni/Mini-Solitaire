@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Solitaire</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="game">
+
+        <div id="startScreen" class="start-screen">
+            <h1 class="start-text">MINI SOLITAIRE</h1>
+
+            <button id="startBtn" class="start-button">
+                START
+            </button>
+        </div>
+
+        <div class="top-row">
+
+            <div class="left-top">
+                <div id="stock" class="slot"></div>
+                <div id="waste" class="slot"></div>
+            </div>
+
+            <div class="right-top">
+                <div class="slot foundation" data-suit="hearts">
+                    <div class="foundation-label">♥</div>
+                </div>  
+
+                <div class="slot foundation" data-suit="diamonds">
+                    <div class="foundation-label">♦</div>
+                </div>
+
+                <div class="slot foundation" data-suit="spades">
+                    <div class="foundation-label">♠</div>
+                </div>
+
+                <div class="slot foundation" data-suit="clubs">
+                    <div class="foundation-label">♣</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tableau"></div>
+
+        <div id="winScreen" class="win-screen hidden">
+            <h1 class="win-text">YOU WON</h1>
+
+            <button id="restartBtn">Play Again</button>
+        </div>
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>
