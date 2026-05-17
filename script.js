@@ -277,7 +277,7 @@ function setupDrag(element, data) {
         if (clone) {
             moveClone(e.touches[0]);
         }
-    });
+    }, { passive: false });
 
     element.addEventListener("touchend", (e) => {
         if (clone) {

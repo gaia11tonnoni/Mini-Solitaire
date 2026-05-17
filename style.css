@@ -17,6 +17,8 @@ body {
     background: var(--green);
     color: white;
     user-select: none;
+    touch-action: none;
+    overscroll-behavior: none;
 }
 
 #game {
@@ -115,7 +117,7 @@ body {
 
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
 
-    touch-action: none;
+    -webkit-user-drag: none;
 }
 
 .card-image {
