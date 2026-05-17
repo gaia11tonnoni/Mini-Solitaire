@@ -246,11 +246,77 @@ function createCardElement(card) {
 
 // drag
 function setupDrag(element, data) {
+    //desktop drag
     element.draggable = true;
 
     element.ondragstart = () => {
         draggedData = data;
     };
+
+    //touch support
+    let clone = null;
+
+    element.addEventListener("touchstart", (e) => {
+        draggedData = data;
+
+        clone = element.cloneNode(true);
+        clone.style.position = "fixed";
+        clone.style.pointerEvents = "none";
+        clone.style.zIndex = "9999";
+        clone.style.width = `${element.offsetWidth}px`;
+        clone.style.height = `${element.offsetHeight}px`;
+        clone.style.opacity = "0.8";
+
+        document.body.appendChild(clone);
+        moveClone(e.touches[0]);
+    });
+
+    element.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+
+        if (clone) {
+            moveClone(e.touches[0]);
+        }
+    });
+
+    element.addEventListener("touchend", (e) => {
+        if (clone) {
+            clone.remove();
+            clone = null;
+        }
+
+        const touch = e.changedTouches[0];
+
+        const dropTarget = document.elementFromPoint(
+            touch.clientX,
+            touch.clientY
+        );
+
+        if (!dropTarget) return;
+
+        const foundation =dropTarget.closest(".foundation");
+        if (foundation) {
+            moveToFoundation(foundation.dataset.suit);
+            draggedData = null;
+            return;
+        }
+
+        const column = dropTarget.closest(".column");
+        if (column) {
+            const columns = [...document.querySelectorAll(".column")];
+            const targetCol = columns.indexOf(column);
+
+            if (targetCol !== -1) {
+                moveToTableau(targetCol);
+            }
+        }
+        draggedData = null;
+    });
+
+    function moveClone(touch) {
+        clone.style.left = `${touch.clientX - element.offsetWidth / 2}px`;
+        clone.style.top = `${touch.clientY - element.offsetHeight / 2}px`;
+    }
 }
 
 // move to foundation
